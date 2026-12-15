@@ -2,6 +2,9 @@
 #define BOARD_H
 #include "gui_button.h"
 #include "connect4.h"
+const sf::Color BACKGROUND{243, 242, 250};
+const sf::Color OPONENT1{sf::Color::Green};
+const sf::Color OPONENT2{sf::Color::Red};
 class Board : public Connect4
 {
 public:
@@ -21,5 +24,6 @@ private:
     sf::Texture mBoardTexture;
     sf::RectangleShape mBackGround;
     sf::RectangleShape mBoard;  
+    std::array<std::array<sf::CircleShape, NUM_COL>, NUM_ROW> mDiscs;
 };
 #endif
