@@ -96,26 +96,26 @@ void Game::setTheGame(sf::Vector2f size)
     switch (mGameMode)
     {    
     case HvsH:
-        player[0] = new Human_player(mGame, 'X');
-        player[1] = new Human_player(mGame, 'O');
+        player[0] = new Human_player(mBoard, 'X');
+        player[1] = new Human_player(mBoard, 'O');
         mGameState = GAME;
         break;
     case HvsA:
         //getParameters(depth, pruning);
-        player[0] = new Human_player(mGame, 'X');
-        player[1] = new AI_player(mGame, 'O', 'X', mDepth, mPruning);
+        player[0] = new Human_player(mBoard, 'X');
+        player[1] = new AI_player(mBoard, 'O', 'X', mDepth, mPruning);
         ai2 = true;
         break;
     case AvsH:
         //getParameters(depth, pruning);
-        player[0] = new AI_player(mGame, 'X', 'O', mDepth, mPruning);
-        player[1] = new Human_player(mGame, 'O');
+        player[0] = new AI_player(mBoard, 'X', 'O', mDepth, mPruning);
+        player[1] = new Human_player(mBoard, 'O');
         ai1 = true;
         break;
     case AvsA:
         //getParameters(depth, pruning);
-        player[0] = new AI_player(mGame, 'X', 'O', mDepth, mPruning);
-        player[1] = new AI_player(mGame, 'O', 'X', mDepth, mPruning);
+        player[0] = new AI_player(mBoard, 'X', 'O', mDepth, mPruning);
+        player[1] = new AI_player(mBoard, 'O', 'X', mDepth, mPruning);
         ai1 = true;
         ai2 = true;
         break;

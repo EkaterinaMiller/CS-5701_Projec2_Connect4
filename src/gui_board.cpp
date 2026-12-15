@@ -4,15 +4,15 @@ Board::Board()
     mBackGround.setFillColor(sf::Color({243, 242, 250}));
     mBackGround.setPosition(mGameAreaPosition);
     mBackGround.setSize(mGameAreaSize);
-    if (!mTexture.loadFromFile("assets/connect4_nobg.png"))
+    if (!mBoardTexture.loadFromFile("assets/connect4_nobg.png"))
     {
         std::cerr<<"Error opening file\n";
         exit(1);
     }
     //create sprite that look like a button
-    mBoard.setTexture(&mTexture);
+    mBoard.setTexture(&mBoardTexture);
     float boardWidth = mGameAreaSize.x*11.f/13.f;
-    float boardHight =  boardWidth*mTexture.getSize().y/mTexture.getSize().x;
+    float boardHight =  boardWidth*mBoardTexture.getSize().y/mBoardTexture.getSize().x;
     mBoard.setSize({boardWidth, boardHight});
     mBoard.setPosition({mGameAreaPosition.x+mGameAreaSize.x*1/13, 200});
 }
@@ -27,7 +27,7 @@ void Board::setSize(sf::Vector2f size)
     mGameAreaSize=size;
     mBackGround.setSize(mGameAreaSize);
     float boardWidth = mGameAreaSize.x*11.f/13.f;
-    float boardHight =  boardWidth*mTexture.getSize().y/mTexture.getSize().x;
+    float boardHight =  boardWidth*mBoardTexture.getSize().y/mBoardTexture.getSize().x;
     mBoard.setSize({boardWidth, boardHight});
     mBoard.setPosition({mGameAreaPosition.x+mGameAreaSize.x*1/13, 200});
 }

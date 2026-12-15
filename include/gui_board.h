@@ -18,7 +18,7 @@ public:
 private:
     sf::Vector2f mGameAreaPosition{350, 0};
     sf::Vector2f mGameAreaSize{650, 800};
-    sf::Texture mTexture;
+    sf::Texture mBoardTexture;
     sf::RectangleShape mBackGround;
     sf::RectangleShape mBoard;  
 };

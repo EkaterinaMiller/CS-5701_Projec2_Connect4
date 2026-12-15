@@ -30,7 +30,7 @@ private:
     sf::Font mFont;
     sf::Text mModeMessage;
     sf::Text mTurnMessage;
-    Connect4 mGame;
+    //Connect4 mGame;it is part of Board
     Player * player[2];
     int mTurn{0};
     int mDepth{10};  
