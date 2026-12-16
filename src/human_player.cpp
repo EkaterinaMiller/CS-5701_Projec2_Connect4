@@ -26,3 +26,14 @@ void Human_player::makeaMove(int min, int max){
     std::chrono::duration<double, std::milli> elapsed = end - start;
     mMoveTimes.push_back(elapsed.count());
 }
+
+bool Human_player::setSelectedColumn(int column){
+    // auto start = std::chrono::steady_clock::now();
+    if (!mConnectBoard.placeToken(mToken,column)){
+        return false;
+    }
+    // auto end = std::chrono::steady_clock::now();
+    // std::chrono::duration<double, std::milli> elapsed = end - start;
+    // mMoveTimes.push_back(elapsed.count());
+    return true;
+}

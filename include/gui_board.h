@@ -3,8 +3,10 @@
 #include "gui_button.h"
 #include "connect4.h"
 const sf::Color BACKGROUND{243, 242, 250};
-const sf::Color OPONENT1{sf::Color::Green};
-const sf::Color OPONENT2{sf::Color::Red};
+const sf::Color OPONENT_COLOR[2] {sf::Color::Green, sf::Color::Blue};
+const std::string OPONENTS_COLOR_STRING[2] {"GREEN", "BLUE"};
+// const sf::Color OPONENT1{sf::Color::Green};
+// const sf::Color OPONENT2{sf::Color::Red};
 class Board : public Connect4
 {
 public:

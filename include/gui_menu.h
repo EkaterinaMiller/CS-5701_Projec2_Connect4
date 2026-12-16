@@ -4,7 +4,7 @@
 #include "gui_button.h"
 #include "gui_states.h"
 
-
+const sf::Color TEXT_COLOR({51, 37, 153});
 class Menu
 {
 public:
@@ -16,6 +16,8 @@ public:
     void render(sf::RenderWindow& window);
     void setSize(sf::Vector2f size);
     void setPosition(sf::Vector2f position);
+    bool getPruning() const {return mPruning;}
+    int getDepth() const {return mDepth;}
     Mode getMode(){return mMode;}
 
 
@@ -31,8 +33,18 @@ private:
     Button mHumanVsAi;
     Button mAiVsHuman;
     Button mAiVsAi;
+    //depth of min/max algorithe
+    Button mMinusButton;
+    Button mPlusButton;
+    sf::Text mDepthText;
+    int mDepth{6};
+    //pruning
+    Button mSlowButton;
+    Button mFastButton;
+    bool mPruning{false};
+
+    Button mStartButton;
+    Button mRestartButton;
     sf::Text mResult;
-    Button mStart;
-   
 };
 #endif

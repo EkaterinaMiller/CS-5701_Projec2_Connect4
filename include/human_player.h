@@ -15,6 +15,7 @@ class Human_player: public Player
 public:
     Human_player(Connect4 & board, char token) : Player(board, token) {}
     virtual void makeaMove(int min, int max) override; 
+    bool setSelectedColumn(int column); //for graphic aplication
     virtual ~Human_player() = default;
 };
 #endif    

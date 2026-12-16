@@ -13,10 +13,11 @@ Game::Game(sf::Vector2f size):mModeMessage(mFont), mTurnMessage(mFont)
     mBoard.setSize({size.x*13/20, size.y});
     mModeMessage.setFont(mFont);
     mTurnMessage.setFont(mFont);
-    mModeMessage.setFillColor(sf::Color({203, 198, 245}));
-    mTurnMessage.setFillColor(sf::Color({203, 198, 245}));
+    mModeMessage.setFillColor(MESSAGE);
+    mTurnMessage.setFillColor(MESSAGE);
     mModeMessage.setString("");
     mTurnMessage.setString("");
+    mTurnMessage.setPosition({size.x*0.4f, 100}); 
     float diskRadius = mBoard.getSize().x*0.05;
     sf::Vector2f startPosition = mBoard.getPosition()+sf::Vector2f({diskRadius*1.2f, -mBoard.getSize().y/7.f});
     float targetWidth = diskRadius*2.2;
@@ -62,23 +63,16 @@ void Game::handleInput(sf::RenderWindow& window)
             mGameState = mMenu.handleInput(*event, window);
             break;
         case SETUP:
-            setTheGame(size);
+            setTheGame(size); //mGameState=GAME;
             break;
         case GAME:
             // mBoard.handleInput(*event, window);
-            if (auto* human = dynamic_cast<GUI_Human_player*>(mPlayer[mTurn])) {
+            if (auto* human = dynamic_cast<Human_player*>(mPlayer[mTurn])) {
                 // The current player is human.
                 int column = getColumn(*event, window);
                 if (column != -1 && human->setSelectedColumn(column)) {
-                    // Move succeeded; update the turn.
-                    mTurn = (mTurn+1)%2;
+                    advanceTurnOrFinish(window);
                 }
-            } else {
-                // The current player is not a GUI human (e.g., an AI player).
-                mPlayer[mTurn]->makeaMove(0, NUM_COL-1);
-            }
-            if(mBoard.isDone()){
-                mGameState = RESULT;
             }
             break;
         case RESULT:
@@ -95,24 +89,62 @@ void Game::handleInput(sf::RenderWindow& window)
 //Update objects in the scene
 void Game::update(double elapsedTime, sf::RenderWindow& window)
 {
-    mMenu.update(window);
-    mBoard.update(elapsedTime, window);
-    // switch (mGameState)
-    //     {
-    //     case START:
-    //         mMenu.update(elapsedTime, window);
-    //         mBoard.update(elapsedTime, window);
-    //         break;
-    //     case GAME:
-    //         mBoard.update(elapsedTime, window);
-    //         break;
-    //     case RESULT:
-    //         mBoard.update(elapsedTime, window);
-    //         break;
-    //     default:
-    //         window.close();
-    //         break;            
-    //     }
+    switch (mGameState)
+    {
+    case START:
+        mMenu.update(window);
+        mBoard.update(elapsedTime, window);
+        break;
+    case SETUP:
+        mMenu.update(window);
+        mBoard.update(elapsedTime, window);
+        break;
+    case GAME:
+        mTurnMessage.setFillColor(OPONENT_COLOR[mTurn]);
+        mTurnMessage.setString(OPONENTS_COLOR_STRING[mTurn]+" player turn");
+        //If AI is one of the playes, update AI
+        if (dynamic_cast<AI_player*>(mPlayer[mTurn])) {
+            std::cout <<"AI turn"<<std::endl;
+            mPlayer[mTurn]->makeaMove(0, NUM_COL-1);
+            advanceTurnOrFinish(window);
+        }
+        mBoard.update(elapsedTime, window);
+        break;
+    case RESULT:
+        mMenu.update(window);
+        mBoard.update(elapsedTime, window);
+        break;
+    default:
+        window.close();
+        break;            
+    }
+}
+void Game::endOfGameOutput(sf::RenderWindow& window)
+{
+    if (mBoard.isWin('X')){
+            mTurnMessage.setString(OPONENTS_COLOR_STRING[0]+" oponent won!");
+            mTurnMessage.setFillColor(OPONENT_COLOR[0]);
+        }else if (mBoard.isWin('O')){
+            mTurnMessage.setString(OPONENTS_COLOR_STRING[1]+" oponent won!");
+            mTurnMessage.setFillColor(OPONENT_COLOR[1]);
+        }else{
+            mTurnMessage.setString("It is tie...");
+            mTurnMessage.setFillColor(MESSAGE);
+        }
+        mTurnMessage.setCharacterSize(mTurnMessage.getCharacterSize()*2.f);
+        mTurnMessage.setOrigin({mTurnMessage.getGlobalBounds().size.x/2, mTurnMessage.getGlobalBounds().size.y/2});
+        sf::Vector2f size =static_cast<sf::Vector2f>(window.getSize());
+        mTurnMessage.setPosition({size.x*27/40, 100});
+}
+
+void Game::advanceTurnOrFinish(sf::RenderWindow& window)
+{
+    if (mBoard.isWin('X') || mBoard.isWin('O') || mBoard.isFull()) {
+        endOfGameOutput(window);
+        mGameState = RESULT;
+    } else {
+        mTurn = (mTurn+1)%2;
+    }
 }
 
 
@@ -132,29 +164,30 @@ void Game::render(sf::RenderWindow& window)
 
 void Game::setTheGame(sf::Vector2f size)
 {     
+    mTurn = 0;
     mGameMode=mMenu.getMode();
     switch (mGameMode)
     {    
     case HvsH:
-        mPlayer[0] = new GUI_Human_player(mBoard, 'X');
-        mPlayer[1] = new GUI_Human_player(mBoard, 'O');
+        mPlayer[0] = new Human_player(mBoard, 'X');
+        mPlayer[1] = new Human_player(mBoard, 'O');
         break;
     case HvsA:
         //getParameters(depth, pruning);
-        mPlayer[0] = new GUI_Human_player(mBoard, 'X');
-        mPlayer[1] = new AI_player(mBoard, 'O', 'X', mDepth, mPruning);
+        mPlayer[0] = new Human_player(mBoard, 'X');
+        mPlayer[1] = new AI_player(mBoard, 'O', 'X', mMenu.getDepth(), mMenu.getPruning());
         ai2 = true;
         break;
     case AvsH:
         //getParameters(depth, pruning);
-        mPlayer[0] = new AI_player(mBoard, 'X', 'O', mDepth, mPruning);
-        mPlayer[1] = new GUI_Human_player(mBoard, 'O');
+        mPlayer[0] = new AI_player(mBoard, 'X', 'O', mMenu.getDepth(), mMenu.getPruning());
+        mPlayer[1] = new Human_player(mBoard, 'O');
         ai1 = true;
         break;
     case AvsA:
         //getParameters(depth, pruning);
-        mPlayer[0] = new AI_player(mBoard, 'X', 'O', mDepth, mPruning);
-        mPlayer[1] = new AI_player(mBoard, 'O', 'X', mDepth, mPruning);
+        mPlayer[0] = new AI_player(mBoard, 'X', 'O', mMenu.getDepth(), mMenu.getPruning());
+        mPlayer[1] = new AI_player(mBoard, 'O', 'X', mMenu.getDepth(), mMenu.getPruning());
         ai1 = true;
         ai2 = true;
         break;
