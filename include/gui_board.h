@@ -25,7 +25,7 @@ private:
     sf::Vector2f mGameAreaSize{650, 800};
     sf::Texture mBoardTexture;
     sf::RectangleShape mBackGround;
-    sf::RectangleShape mBoard;  
+    sf::RectangleShape mBoardImag;  
     std::array<std::array<sf::CircleShape, NUM_COL>, NUM_ROW> mDiscs;
 };
 #endif

@@ -135,7 +135,7 @@ class GuiHumanPlayer : public Player
 public:
     GuiHumanPlayer(Connect4 &board, char token) : Player(board, token) {}
 
-    virtual void makeaMove(int, int) override {}
+    virtual void makeaMove(int, int) override {};
 
     bool makeGuiMove(int column)
     {

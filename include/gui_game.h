@@ -19,6 +19,7 @@ public:
     void handleInput(sf::RenderWindow& mWindow);
     void update(double elapsedTime, sf::RenderWindow& mWindow);
     void render(sf::RenderWindow& mWindow);
+    int getColumn(const sf::Event& e,sf::RenderWindow& mWindow);
     //bool isDone() const;
 
 private:
@@ -31,7 +32,7 @@ private:
     sf::Text mModeMessage;
     sf::Text mTurnMessage;
     //Connect4 mGame;it is part of Board
-    Player * player[2];
+    Player * mPlayer[2];
     int mTurn{0};
     int mDepth{10};  
     bool mPruning{false};

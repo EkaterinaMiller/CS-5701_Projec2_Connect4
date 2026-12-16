@@ -28,11 +28,27 @@ Game::Game(sf::Vector2f size):mModeMessage(mFont), mTurnMessage(mFont)
         mTargets[i].setOutlineThickness(2);
     }
 }
+/**
+ * spine untill mose click inside target
+ * return column
+ */
+int Game::getColumn(const sf::Event& e,sf::RenderWindow& window)
+{
+    const auto* click = e.getIf<sf::Event::MouseButtonPressed>();
+    if (!click || click->button != sf::Mouse::Button::Left)
+        return -1;
 
+    const sf::Vector2f position = window.mapPixelToCoords(click->position);
+    for (int i = 0; i < NUM_COL; ++i) {
+        if (mTargets[i].getGlobalBounds().contains(position))
+            return i;
+    }
+    return -1;
+}
 //Handle events from input devices and the window
 void Game::handleInput(sf::RenderWindow& window)
 {
-sf::Vector2f size =static_cast<sf::Vector2f>(window.getSize());
+    sf::Vector2f size =static_cast<sf::Vector2f>(window.getSize());
     while(const std::optional<sf::Event> event =window.pollEvent())
     {
         if(event->is<sf::Event::Closed>())
@@ -49,7 +65,18 @@ sf::Vector2f size =static_cast<sf::Vector2f>(window.getSize());
             setTheGame(size);
             break;
         case GAME:
-            mBoard.handleInput(*event, window);
+            // mBoard.handleInput(*event, window);
+            if (auto* human = dynamic_cast<GUI_Human_player*>(mPlayer[mTurn])) {
+                // The current player is human.
+                int column = getColumn(*event, window);
+                if (column != -1 && human->setSelectedColumn(column)) {
+                    // Move succeeded; update the turn.
+                    mTurn = (mTurn+1)%2;
+                }
+            } else {
+                // The current player is not a GUI human (e.g., an AI player).
+                mPlayer[mTurn]->makeaMove(0, NUM_COL-1);
+            }
             if(mBoard.isDone()){
                 mGameState = RESULT;
             }
@@ -94,12 +121,12 @@ void Game::render(sf::RenderWindow& window)
 {
     window.clear(sf::Color::Black);
     mMenu.render(window);
-    mBoard.render(window);
-    window.draw(mModeMessage);
-    window.draw(mTurnMessage);
     for (int i{0}; i<NUM_COL; i++){
         window.draw(mTargets[i]);
     }
+    mBoard.render(window);
+    window.draw(mModeMessage);
+    window.draw(mTurnMessage);
     window.display();
 }
 
@@ -109,26 +136,26 @@ void Game::setTheGame(sf::Vector2f size)
     switch (mGameMode)
     {    
     case HvsH:
-        player[0] = new GUI_Human_player(mBoard, 'X');
-        player[1] = new GUI_Human_player(mBoard, 'O');
+        mPlayer[0] = new GUI_Human_player(mBoard, 'X');
+        mPlayer[1] = new GUI_Human_player(mBoard, 'O');
         mGameState = GAME;
         break;
     case HvsA:
         //getParameters(depth, pruning);
-        player[0] = new GUI_Human_player(mBoard, 'X');
-        player[1] = new AI_player(mBoard, 'O', 'X', mDepth, mPruning);
+        mPlayer[0] = new GUI_Human_player(mBoard, 'X');
+        mPlayer[1] = new AI_player(mBoard, 'O', 'X', mDepth, mPruning);
         ai2 = true;
         break;
     case AvsH:
         //getParameters(depth, pruning);
-        player[0] = new AI_player(mBoard, 'X', 'O', mDepth, mPruning);
-        player[1] = new GUI_Human_player(mBoard, 'O');
+        mPlayer[0] = new AI_player(mBoard, 'X', 'O', mDepth, mPruning);
+        mPlayer[1] = new GUI_Human_player(mBoard, 'O');
         ai1 = true;
         break;
     case AvsA:
         //getParameters(depth, pruning);
-        player[0] = new AI_player(mBoard, 'X', 'O', mDepth, mPruning);
-        player[1] = new AI_player(mBoard, 'O', 'X', mDepth, mPruning);
+        mPlayer[0] = new AI_player(mBoard, 'X', 'O', mDepth, mPruning);
+        mPlayer[1] = new AI_player(mBoard, 'O', 'X', mDepth, mPruning);
         ai1 = true;
         ai2 = true;
         break;
