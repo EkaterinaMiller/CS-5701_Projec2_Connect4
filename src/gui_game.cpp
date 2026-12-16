@@ -72,6 +72,7 @@ void Game::handleInput(sf::RenderWindow& window)
                 int column = getColumn(*event, window);
                 if (column != -1 && human->setSelectedColumn(column)) {
                     advanceTurnOrFinish(window);
+                    mGameState = SWITCH;
                 }
             }
             break;
@@ -99,12 +100,17 @@ void Game::update(double elapsedTime, sf::RenderWindow& window)
         mMenu.update(window);
         mBoard.update(elapsedTime, window);
         break;
-    case GAME:
+    case SWITCH:
+        mBoard.update(elapsedTime, window);
         mTurnMessage.setFillColor(OPONENT_COLOR[mTurn]);
         mTurnMessage.setString(OPONENTS_COLOR_STRING[mTurn]+" player turn");
+        mGameState = GAME;
+        break;
+    case GAME:
+        // mTurnMessage.setFillColor(OPONENT_COLOR[mTurn]);
+        // mTurnMessage.setString(OPONENTS_COLOR_STRING[mTurn]+" player turn");
         //If AI is one of the playes, update AI
         if (dynamic_cast<AI_player*>(mPlayer[mTurn])) {
-            std::cout <<"AI turn"<<std::endl;
             mPlayer[mTurn]->makeaMove(0, NUM_COL-1);
             advanceTurnOrFinish(window);
         }
@@ -144,6 +150,7 @@ void Game::advanceTurnOrFinish(sf::RenderWindow& window)
         mGameState = RESULT;
     } else {
         mTurn = (mTurn+1)%2;
+        mGameState = SWITCH;
     }
 }
 
