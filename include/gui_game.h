@@ -1,7 +1,7 @@
 #ifndef GAME_H
 #define GAME_H
 #include "gui_states.h"
-#include "human_player.h"
+#include "gui_human_player.h"
 #include "player.h"
 #include "AI_player.h"
 #include "gui_menu.h"
@@ -37,6 +37,7 @@ private:
     bool mPruning{false};
     bool ai1{false};
     bool ai2{false};
+    std::array<sf::RectangleShape, NUM_COL> mTargets;
    
 };
 

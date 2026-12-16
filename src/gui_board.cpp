@@ -47,6 +47,14 @@ void Board::setSize(sf::Vector2f size)
     mBoard.setSize({boardWidth, boardHight});
     mBoard.setPosition({mGameAreaPosition.x+mGameAreaSize.x*1/13, 200});
 }
+sf::Vector2f Board::getPosition() const
+{
+    return mBoard.getPosition();
+}
+sf::Vector2f Board::getSize() const
+{
+    return mBoard.getSize();
+}
 void Board::handleInput(const sf::Event& e, sf::RenderWindow& window)
 {
 

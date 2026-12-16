@@ -16,6 +16,8 @@ public:
     void render(sf::RenderWindow& window);
     void setPosition(sf::Vector2f position);
     void setSize(sf::Vector2f size);
+    sf::Vector2f getSize() const;
+    sf::Vector2f getPosition() const;
 
 
 private:

@@ -23,7 +23,7 @@ obj/connect4.o: src/connect4.cpp include/connect4.h
 connect4_CLI: obj/main.o obj/connect4.o obj/human_player.o obj/AI_player.o obj/helpers.o
 	$(CC) $(FLAGS) $^ -o connect4_CLI
 
-connect4_GUI: obj/gui_main.o obj/gui_board.o obj/gui_button.o obj/gui_game.o obj/gui_menu.o obj/connect4.o obj/AI_player.o obj/human_player.o obj/helpers.o
+connect4_GUI: obj/gui_main.o obj/gui_board.o obj/gui_button.o obj/gui_game.o obj/gui_menu.o obj/connect4.o obj/AI_player.o obj/gui_human_player.o obj/helpers.o
 	$(CC) $(FLAGS) $^ -o connect4_GUI $(SFML_LIBS)
 
 obj/main.o: src/main.cpp include/connect4.h include/player.h include/human_player.h include/AI_player.h include/helpers.h
@@ -40,6 +40,7 @@ obj/gui_board.o:src/gui_board.cpp $(GUI_HEADERS)
 obj/gui_button.o: src/gui_button.cpp $(GUI_HEADERS)
 obj/gui_game.o: src/gui_game.cpp $(GUI_HEADERS)
 obj/gui_menu.o:src/gui_menu.cpp $(GUI_HEADERS)
+obj/human_player.o: src/gui_human_player.cpp include/gui_human_player.h include/player.h include/helpers.h
 
 run_CLI: connect4_CLI
 	./connect4_CLI
