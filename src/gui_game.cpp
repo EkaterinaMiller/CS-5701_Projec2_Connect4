@@ -138,7 +138,6 @@ void Game::setTheGame(sf::Vector2f size)
     case HvsH:
         mPlayer[0] = new GUI_Human_player(mBoard, 'X');
         mPlayer[1] = new GUI_Human_player(mBoard, 'O');
-        mGameState = GAME;
         break;
     case HvsA:
         //getParameters(depth, pruning);

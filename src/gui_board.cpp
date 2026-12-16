@@ -66,7 +66,7 @@ void Board::update(double elapsedTime, sf::RenderWindow& window)
         {
             if (mBoard[row][col]=='X')
                 mDiscs[row][col].setFillColor(OPONENT1);
-            else if (mBoard[row][col]=='X')
+            else if (mBoard[row][col]=='O')
                 mDiscs[row][col].setFillColor(OPONENT2);
         }
     }
