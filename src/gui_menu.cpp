@@ -179,7 +179,7 @@ State Menu::handleInput(const sf::Event& e, sf::RenderWindow& window)
     if(mRestartButton.handleInput(e, window)){
         return START;
     }
-    return START;
+    return NO_ACTION;
 }
 
 void Menu::update(sf::RenderWindow& window)

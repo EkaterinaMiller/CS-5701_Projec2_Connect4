@@ -13,7 +13,7 @@ public:
     Board();
     ~Board(){};
 
-    void handleInput(const sf::Event& e, sf::RenderWindow& window);
+    // void handleInput(const sf::Event& e, sf::RenderWindow& window);
     void update(double elapsedTime, sf::RenderWindow& window);
     void render(sf::RenderWindow& window);
     void setPosition(sf::Vector2f position);

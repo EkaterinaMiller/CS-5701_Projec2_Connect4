@@ -12,7 +12,9 @@ Game::Game(sf::Vector2f size):mModeMessage(mFont), mTurnMessage(mFont)
     mBoard.setPosition({size.x*7/20, 0});
     mBoard.setSize({size.x*13/20, size.y});
     mModeMessage.setFont(mFont);
+    mModeMessage.setCharacterSize(CHAR_SIZE);
     mTurnMessage.setFont(mFont);
+    mTurnMessage.setCharacterSize(CHAR_SIZE);
     mModeMessage.setFillColor(MESSAGE);
     mTurnMessage.setFillColor(MESSAGE);
     mModeMessage.setString("");
@@ -60,10 +62,15 @@ void Game::handleInput(sf::RenderWindow& window)
         switch (mGameState)
         {
         case START:
-            mGameState = mMenu.handleInput(*event, window);
+            if (mMenu.handleInput(*event, window) == SETUP) {
+                mGameState = SETUP;
+            }
             break;
         case SETUP:
-            setTheGame(size); //mGameState=GAME;
+            setTheGame(size); //mGameState=SWITCH;
+            break;
+        case SWITCH:
+            //do nothing, dispalay whose turn is next
             break;
         case GAME:
             // mBoard.handleInput(*event, window);
@@ -72,17 +79,20 @@ void Game::handleInput(sf::RenderWindow& window)
                 int column = getColumn(*event, window);
                 if (column != -1 && human->setSelectedColumn(column)) {
                     advanceTurnOrFinish(window);
-                    mGameState = SWITCH;
+//                    mGameState = SWITCH;
                 }
             }
             break;
         case RESULT:
 //std::cout<<"Game::handleInput case result" <<std::endl;
-            mGameState=mMenu.handleInput(*event, window);
+            //user press restart
+            if (mMenu.handleInput(*event, window)==START){
+std::cout<<"reseting the board" <<std::endl;
+                reset();
+            }
             break;
-        // default:
-        //     window.close();
-        //     break;            
+        default:
+            break;
         }
     }
 }
@@ -120,8 +130,10 @@ void Game::update(double elapsedTime, sf::RenderWindow& window)
         mMenu.update(window);
         mBoard.update(elapsedTime, window);
         break;
-    default:
-        window.close();
+    default://NO_ACTION -do nothing
+        mMenu.update(window);
+        mBoard.update(elapsedTime, window);
+        //window.close();
         break;            
     }
 }
@@ -137,7 +149,7 @@ void Game::endOfGameOutput(sf::RenderWindow& window)
             mTurnMessage.setString("It is tie...");
             mTurnMessage.setFillColor(MESSAGE);
         }
-        mTurnMessage.setCharacterSize(mTurnMessage.getCharacterSize()*2.f);
+        mTurnMessage.setCharacterSize(CHAR_SIZE*2.f);
         mTurnMessage.setOrigin({mTurnMessage.getGlobalBounds().size.x/2, mTurnMessage.getGlobalBounds().size.y/2});
         sf::Vector2f size =static_cast<sf::Vector2f>(window.getSize());
         mTurnMessage.setPosition({size.x*27/40, 100});
@@ -207,5 +219,18 @@ void Game::setTheGame(sf::Vector2f size)
     mModeMessage.setString(MODE[mGameMode]);
     mModeMessage.setOrigin({mModeMessage.getGlobalBounds().size.x/2, mModeMessage.getGlobalBounds().size.y/2});
     mModeMessage.setPosition({size.x*27/40, 50});
-    mGameState = GAME;
+    mGameState = SWITCH;
+}
+
+void Game::reset()
+{
+    mBoard.reset();
+    mGameMode=HvsH;
+    mGameState=START;
+    mModeMessage.setString("");
+    mTurnMessage.setString("");
+    mTurnMessage.setCharacterSize(CHAR_SIZE);
+    mTurn = 0;
+    ai1 = false;
+    ai2 = false;
 }

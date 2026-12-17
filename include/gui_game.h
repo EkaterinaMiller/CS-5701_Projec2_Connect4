@@ -10,6 +10,7 @@
 #include <SFML/Graphics.hpp>
 #include <iostream>
 const sf::Color MESSAGE({203, 198, 245});
+const int CHAR_SIZE {30};
 class Game
 {
 public:
@@ -20,6 +21,7 @@ public:
     void update(double elapsedTime, sf::RenderWindow& mWindow);
     void render(sf::RenderWindow& mWindow);
     int getColumn(const sf::Event& e,sf::RenderWindow& mWindow);
+    void reset();
     //bool isDone() const;
     
     private:

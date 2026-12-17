@@ -357,3 +357,14 @@ int Connect4::countDiag2(int row, int col, char playerToken) const
     }
     return 0;
 }
+
+void Connect4::reset()
+{
+    for (int r {0}; r < NUM_ROW; r++)
+    {
+        for (int c{0}; c <NUM_COL; c++)
+        {
+            mBoard[r][c]=' ';
+        }
+    }
+}

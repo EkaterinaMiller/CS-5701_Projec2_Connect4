@@ -55,10 +55,10 @@ sf::Vector2f Board::getSize() const
 {
     return mBoardImag.getSize();
 }
-void Board::handleInput(const sf::Event& e, sf::RenderWindow& window)
-{
+// void Board::handleInput(const sf::Event& e, sf::RenderWindow& window)
+// {
 
-}
+// }
 void Board::update(double elapsedTime, sf::RenderWindow& window)
 {
     for (int row{0}; row<NUM_ROW; row++){
@@ -68,6 +68,8 @@ void Board::update(double elapsedTime, sf::RenderWindow& window)
                 mDiscs[row][col].setFillColor(OPONENT_COLOR[0]);
             else if (mBoard[row][col]=='O')
                 mDiscs[row][col].setFillColor(OPONENT_COLOR[1]);
+            else
+                mDiscs[row][col].setFillColor(BACKGROUND);
         }
     }
 }

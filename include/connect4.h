@@ -38,6 +38,7 @@ public:
     int countCol(int col, char playerToken) const;
     int countDiag1(int row, int col, char playerToken) const;
     int countDiag2(int row, int col, char playerToken) const;
+    void reset();
 
 
 protected:
